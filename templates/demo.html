@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Gateway - Live Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-box">
+            <h1>🎯 Live Threat Detection Demo</h1>
+            <p>Click the button below to trigger a sample malicious input and watch the security gateway detect & fix it in real-time.</p>
+            
+            <div class="demo-flow">
+                <div class="flow-step">
+                    <span class="step-icon">1️⃣</span>
+                    <span class="step-text">Input Scanned</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <span class="step-icon">2️⃣</span>
+                    <span class="step-text">Threat Detected</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <span class="step-icon">3️⃣</span>
+                    <span class="step-text">Auto-Fixed</span>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <span class="step-icon">4️⃣</span>
+                    <span class="step-text">Verified</span>
+                </div>
+            </div>
+            
+            <button onclick="triggerDemo()" class="btn-demo-large">🚀 Trigger Demo Threat</button>
+            
+            <div id="demoResult" class="demo-result" style="display: none;"></div>
+            
+            <div class="sample-threats">
+                <h3>Sample Threats in Database:</h3>
+                <ul>
+                    <li>🔴 <strong>XSS Attack:</strong> &lt;script&gt;alert('xss')&lt;/script&gt;</li>
+                    <li>🔴 <strong>Base64 Eval:</strong> base64,**eval()</li>
+                    <li>🔴 <strong>Malware Ext:</strong> .exe, .apk, .bat</li>
+                    <li>🟢 <strong>Steganography Detection:</strong> LSB bit analysis</li>
+                </ul>
+            </div>
+            
+            <div class="demo-actions">
+                <a href="/admin" class="btn-secondary">📊 View Full Dashboard</a>
+                <a href="/" class="btn-secondary">🔙 Back to Login</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function triggerDemo() {
+            const btn = document.querySelector('.btn-demo-large');
+            btn.disabled = true;
+            btn.textContent = '⏳ Processing...';
+            
+            fetch('/demo', { method: 'POST' })
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('demoResult').style.display = 'block';
+                    document.getElementById('demoResult').innerHTML = `
+                        <div class="success-message">
+                            <h3>✅ Demo Threat Logged!</h3>
+                            <p>${data.msg}</p>
+                            <p style="margin-top: 10px; font-size: 0.9em; color: #666;">
+                                Check the <a href="/admin" style="color: #00bfff;">Admin Dashboard</a> to see the detection & fix timeline.
+                            </p>
+                        </div>
+                    `;
+                    btn.textContent = '🚀 Trigger Demo Threat';
+                    btn.disabled = false;
+                })
+                .catch(err => {
+                    alert('Error: ' + err.message);
+                    btn.textContent = '🚀 Trigger Demo Threat';
+                    btn.disabled = false;
+                });
+        }
+    </script>
+</body>
+</html>
